@@ -19,13 +19,13 @@ Tired of silent terminal errors? This extension brings the iconic **"Aooooo!"** 
 
 ## 🛠️ Installation
 
-### From VS Code Marketplace
+### From the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=sengqt.aooo-terminal-error-sound)
 1. Open VS Code
 2. Press `Ctrl+Shift+X` (Windows/Linux) or `Cmd+Shift+X` (Mac)
 3. Search for **"Aooo Terminal Error Sound"**
 4. Click **Install**
 
-### From Open VSX (VSCodium, Cursor, Code - OSS)
+### From [Open VSX](https://open-vsx.org/extension/SengQT/aooo-terminal-error-sound) (VSCodium, Code - OSS)
 Search for **"Aooo Terminal Error Sound"** in the Extensions panel.
 
 ### Platform Support
@@ -89,7 +89,8 @@ Or add this to your `settings.json`:
 ```
 aooo-terminal-error-sound/
 ├── src/
-│   └── extension.ts       # Main extension logic (monitors terminal exit codes)
+│   ├── extension.ts       # Main extension logic (monitors terminal exit codes)
+│   └── test/              # Automated tests (npm test)
 ├── media/
 │   ├── chowayo.mp3        # The legendary sound file
 │   └── icon.png           # Extension icon
@@ -143,6 +144,7 @@ No — this extension only monitors the **Integrated Terminal** inside VS Code. 
 ### 0.0.6
 - Requires VS Code 1.93 or newer
 - Shows a warning when the sound cannot be played
+- Plays once, not twice, when you type `exit` after a failed command
 - Audio uses system players instead of the WebView; Linux needs `mpg123` or `ffplay`
 
 ### 0.0.3
