@@ -1,0 +1,40 @@
+name: Test
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - if: runner.os == 'Linux'
+        run: xvfb-run -a npm test
+      - if: runner.os != 'Linux'
+        run: npm test
+      - name: Real macOS player
+        if: runner.os == 'macOS'
+        continue-on-error: true
+        run: afplay media/chowayo.mp3
+      - name: Real Windows player
+        if: runner.os == 'Windows'
+        continue-on-error: true
+        shell: powershell
+        run: |
+          Add-Type -AssemblyName presentationCore
+          $mp = New-Object System.Windows.Media.MediaPlayer
+          $mp.Open([uri]"$pwd\media\chowayo.mp3")
+          $mp.Play()
+          Start-Sleep 5
+          "Opened: $($mp.NaturalDuration.HasTimeSpan) Position: $($mp.Position)"
+          if (-not $mp.NaturalDuration.HasTimeSpan) { exit 1 }
