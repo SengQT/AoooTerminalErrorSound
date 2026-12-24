@@ -10,9 +10,9 @@ Tired of silent terminal errors? This extension brings the iconic **"Aooooo!"** 
 
 - **⚡ Automatic Trigger**: No manual commands needed. When any terminal command returns an error (exit code ≠ 0), the sound plays instantly
 - **🔊 High-Fidelity Audio**: Includes the authentic "Chowayo" pumpkin howl sound effect
-- **🖥️ Cross-Platform Support**: Works on Windows, macOS, and Linux — no system audio tools required
+- **🖥️ Cross-Platform Support**: Works on Windows, macOS, and Linux (Linux needs `mpg123` or `ffplay`)
 - **💬 Visual Alerts**: Shows a "CHOWAYO!" notification when a failure is detected
-- **🎯 Zero Configuration**: Works out of the box on all platforms
+- **🎯 Zero Configuration**: Works out of the box on Windows and macOS
 - **🔧 Toggle On/Off**: Disable the sound via VS Code settings without uninstalling
 
 ---
@@ -25,15 +25,18 @@ Tired of silent terminal errors? This extension brings the iconic **"Aooooo!"** 
 3. Search for **"Aooo Terminal Error Sound"**
 4. Click **Install**
 
+### From Open VSX (VSCodium, Cursor, Code - OSS)
+Search for **"Aooo Terminal Error Sound"** in the Extensions panel.
+
 ### Platform Support
 
 | Platform | Status | Notes |
 |----------|--------|-------|
 | 🪟 Windows 10/11 | ✅ Works out of the box | No setup required |
 | 🍎 macOS | ✅ Works out of the box | No setup required |
-| 🐧 Linux | ✅ Works out of the box | No setup required |
+| 🐧 Linux | ✅ Supported | Install `mpg123` or `ffmpeg` (for `ffplay`) |
 
-> Audio is handled internally via a VS Code WebView — no external system commands or tools needed on any platform.
+> Requires VS Code 1.93 or newer. Audio is played by PowerShell on Windows, `afplay` on macOS, and `mpg123` or `ffplay` on Linux.
 
 ---
 
@@ -102,6 +105,7 @@ aooo-terminal-error-sound/
 
 - Check that `aooo.enableSound` is set to `true` in your settings
 - Make sure VS Code is not muted in your system's Volume Mixer / Sound Settings
+- On Linux, make sure `mpg123` or `ffplay` is installed
 - Verify the audio file exists at `media/chowayo.mp3` in the extension directory
 - Try the **manual trigger** via Command Palette to isolate the issue
 
@@ -135,6 +139,11 @@ No — this extension only monitors the **Integrated Terminal** inside VS Code. 
 ---
 
 ## 📜 Release Notes
+
+### 0.0.6
+- Requires VS Code 1.93 or newer
+- Shows a warning when the sound cannot be played
+- Audio uses system players instead of the WebView; Linux needs `mpg123` or `ffplay`
 
 ### 0.0.3
 - Cross-platform audio via VS Code WebView (no external system tools required)
