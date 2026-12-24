@@ -30,4 +30,3 @@ Both stores use trusted publishing, so no token goes in the repository. Never pa
 
 ## Open
 - Nobody has confirmed the real sound on Windows.
-- Open VSX rejects the publish job until its trusted publisher is added: `SengQT`, `AoooTerminalErrorSound`, `publish.yml`, no environment.
