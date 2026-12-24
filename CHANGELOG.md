@@ -4,6 +4,10 @@ All notable changes to the "AoooTerminalErrorSound" extension will be documented
 
 Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
 
+## [0.0.7]
+
+- Rewrite the README: shorter, and it says what was tested on each system
+
 ## [0.0.6]
 
 - Require VS Code 1.93 or newer, the first version with the terminal exit code API this extension uses

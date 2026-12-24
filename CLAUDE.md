@@ -18,7 +18,7 @@ Each fix gets its own branch, named `fix/short-name`. Commit only the files that
 - GitHub runs the tests on Linux, Windows and macOS. The "Real player" steps never turn the run red, so read their logs.
 
 ## Release
-1. Run `npm version 0.0.7 --no-git-tag-version` with the new number, and add it to `CHANGELOG.md`.
+1. Run `npm version 0.0.8 --no-git-tag-version` with the new number, and add it to `CHANGELOG.md`.
 2. Merge into `main`. `publish.yml` runs the Linux tests, then publishes to both stores. A version that is already in a store is skipped.
 
 Both stores use trusted publishing, so no token goes in the repository. Never paste one in a chat.
