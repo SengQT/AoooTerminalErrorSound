@@ -10,7 +10,7 @@ No slop, in code or README:
 - README: short, simple English, no emoji or hype. Keep "What was tested" true, and say what was not checked.
 - `npm install` reformats the lists in `package.json`. Undo that before committing.
 
-Each fix gets its own branch, named `fix/short-name`. Commit only the files that belong to it.
+Every fix gets its own branch, named `fix/short-name`, even a one-line change. Never commit straight to `main`: merge the branch into it. Commit only the files that belong to it.
 
 ## Test
 - `npm test` compiles, lints and runs the tests in a real VS Code. Check that it says how many passed: "0 passing" also exits without an error.
